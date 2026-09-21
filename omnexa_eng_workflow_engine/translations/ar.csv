@@ -9,6 +9,8 @@ All,الكل
 All activities,كل الأنشطة
 All branches,كل الفروع
 ALM,إدارة الأصول والخصوم
+API,واجهة API
+APPROVED,معتمد
 Asset Insurance,تأمين الأصول
 Assigned To,مُسند إلى
 Assigned To Me,المُسند إليّ
@@ -28,11 +30,8 @@ Campaign ROI,عائد الحملة
 Cancel,إلغاء
 Car Rental,تأجير السيارات
 Card Break,قسم
-Case Title,عنوان القضية
 Chart,مخطط
 Chart of Accounts,دليل الحسابات
-Client Registration Document,مستند تسجيل العميل
-Client Registration Request,طلب تسجيل عميل
 Closed,مغلق
 Commission Accrual,استحقاق العمولات
 Commission Schedule,جدول العمولات
@@ -50,7 +49,6 @@ Consumer Finance,التمويل الاستهلاكي
 Core ERP,ERP الأساسي
 Cost Center,مركز التكلفة
 Country,الدولة
-Court,المحكمة
 Create,إنشاء
 Credit Engine,محرك الائتمان
 Credit Risk,مخاطر الائتمان
@@ -68,6 +66,7 @@ Development Project,مشروع تطوير
 Development Project Register,سجل مشاريع التطوير
 Development project register,سجل مشاريع التطوير
 Documents & Integration,المستندات والتكامل
+DRAFT,مسودة
 E-Invoice,الفاتورة الإلكترونية
 Edit,تعديل
 Education,التعليم
@@ -123,8 +122,6 @@ Land Parcel,قطعة أرض
 Language,اللغة
 Last Month,الشهر الماضي
 Last Week,الأسبوع الماضي
-Law Firm,مكتب محاماة
-Lawyer Profile,ملف المحامي
 Lead acquisition & qualification,اكتساب العملاء وتأهيلهم
 Leasing & occupancy (IFRS 16 / IPSAS rent),التأجير والإشغال (IFRS 16 / IPSAS)
 Leasing Finance,التمويل التأجيري
@@ -175,7 +172,9 @@ Owner reporting & trust accounting,تقارير الملاك والحسابات 
 Owner Statement,كشف حساب المالك
 Payment Entry,سند قبض/صرف
 Payment Plan Item,بند خطة السداد
+PENDING,قيد الانتظار
 Pending,قيد الانتظار
+PENDING_APPROVAL,قيد الموافقة
 Permit Milestone,معلم التصريح
 Platform & Administration,المنصة والإدارة
 PMC Lease Liability Schedule,جدول التزام الإيجار IFRS 16
@@ -192,7 +191,6 @@ PMC Rent Billing Register,سجل فوترة الإيجار
 PMC Rent Roll,سجل الإيجارات
 PMC Rental Contract Register,سجل عقود الإيجار
 Portfolio & asset registry,المحفظة وسجل الأصول
-Practice Area,مجال الممارسة
 Profile,الملف الشخصي
 Profit and Loss,الأرباح والخسائر
 Project EV,القيمة المكتسبة للمشروع
@@ -216,6 +214,7 @@ RE unit inventory (sales),مخزون وحدات البيع
 RE Unit Inventory Overview,نظرة عامة على مخزون الوحدات
 Real Estate,العقارات
 Refresh,تحديث
+REJECTED,مرفوض
 Reload,إعادة تحميل
 Rent Aging,أعمار الإيجارات
 Rent billing register,سجل فوترة الإيجار
@@ -252,6 +251,7 @@ Submit,إرسال
 Supplier,المورد
 System Manager,مدير النظام
 Task List,قائمة المهام
+Tenant (Customer),المستأجر (العميل)
 This Month,هذا الشهر
 This Week,هذا الأسبوع
 Timezone,المنطقة الزمنية
