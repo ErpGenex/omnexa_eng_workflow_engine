@@ -187,3 +187,20 @@ def preview_effective_graph(name: str) -> dict:
 	doc.check_permission("read")
 	graph = effective_graph(name)
 	return {"states": graph["states"], "transitions": graph["transitions"]}
+
+
+@frappe.whitelist(methods=["POST"])
+def save_workflow_template_graph(name: str, graph_json) -> dict:
+	"""Persist graph_json on a Draft template (Published is immutable)."""
+	doc = frappe.get_doc("Workflow Template", name)
+	doc.check_permission("write")
+	if doc.status != "Draft":
+		frappe.throw(
+			_("Only Draft templates can be edited; create a new version instead."),
+			title=_("Read-only"),
+		)
+	if isinstance(graph_json, str):
+		graph_json = json.loads(graph_json)
+	doc.graph_json = graph_json
+	doc.save()
+	return {"ok": True, "name": doc.name, "status": doc.status}
