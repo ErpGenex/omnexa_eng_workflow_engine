@@ -1,0 +1,233 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-05 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "template_code",
+  "title",
+  "column_break_main",
+  "version",
+  "status",
+  "applies_to_section",
+  "applies_to_doctype",
+  "workflow_state_field",
+  "scope_section",
+  "scope",
+  "column_break_scope",
+  "activity",
+  "company",
+  "branch",
+  "project",
+  "inheritance_section",
+  "inherits_from",
+  "graph_section",
+  "graph_json",
+  "workflow_options_section",
+  "send_email_alert",
+  "override_status",
+  "column_break_opts",
+  "replace_existing",
+  "published_section",
+  "published_workflow",
+  "published_at",
+  "changelog"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_code",
+   "fieldtype": "Data",
+   "label": "Template Code",
+   "reqd": 1,
+   "description": "Stable grouping key — all versions of a template share this code (unique per version)."
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "default": "1",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPublished\nRetired",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "applies_to_section",
+   "fieldtype": "Section Break",
+   "label": "Applies To"
+  },
+  {
+   "fieldname": "applies_to_doctype",
+   "fieldtype": "Link",
+   "label": "Document Type",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Target DocType the published Frappe Workflow will drive."
+  },
+  {
+   "fieldname": "workflow_state_field",
+   "fieldtype": "Data",
+   "label": "Workflow State Field",
+   "default": "workflow_state",
+   "reqd": 1
+  },
+  {
+   "fieldname": "scope_section",
+   "fieldtype": "Section Break",
+   "label": "Scope (Template Inheritance)"
+  },
+  {
+   "fieldname": "scope",
+   "fieldtype": "Select",
+   "label": "Scope Level",
+   "options": "\nGlobal\nActivity\nCompany\nBranch\nProject",
+   "default": "Global",
+   "reqd": 1,
+   "description": "Position in the inheritance chain: Global → Activity → Company → Branch → Project."
+  },
+  {
+   "fieldname": "column_break_scope",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "inheritance_section",
+   "fieldtype": "Section Break",
+   "label": "Inheritance"
+  },
+  {
+   "fieldname": "inherits_from",
+   "fieldtype": "Link",
+   "label": "Inherits From",
+   "options": "Workflow Template",
+   "description": "Parent template — must be Published and target the same DocType. Effective graph = parent graph merged with local overrides."
+  },
+  {
+   "fieldname": "graph_section",
+   "fieldtype": "Section Break",
+   "label": "Node Graph (JSON)"
+  },
+  {
+   "fieldname": "graph_json",
+   "fieldtype": "JSON",
+   "label": "Graph JSON",
+   "description": "{\"states\":[{\"state\",\"doc_status\",\"allow_edit\",\"is_optional_state\",\"avoid_status_override\",\"message\"}],\"transitions\":[{\"state\",\"action\",\"next_state\",\"allowed\",\"allow_self_approval\",\"condition\"}], optional \"remove_states\":[...], \"remove_transitions\":[{\"state\",\"action\"}]}"
+  },
+  {
+   "fieldname": "workflow_options_section",
+   "fieldtype": "Section Break",
+   "label": "Workflow Options"
+  },
+  {
+   "fieldname": "send_email_alert",
+   "fieldtype": "Check",
+   "label": "Send Email Alert"
+  },
+  {
+   "fieldname": "override_status",
+   "fieldtype": "Check",
+   "label": "Override Status"
+  },
+  {
+   "fieldname": "column_break_opts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "replace_existing",
+   "fieldtype": "Check",
+   "label": "Replace Existing Active Workflow",
+   "description": "On publish, deactivate any other active Frappe Workflow for the same DocType."
+  },
+  {
+   "fieldname": "published_section",
+   "fieldtype": "Section Break",
+   "label": "Published"
+  },
+  {
+   "fieldname": "published_workflow",
+   "fieldtype": "Link",
+   "label": "Published Workflow",
+   "options": "Workflow",
+   "read_only": 1
+  },
+  {
+   "fieldname": "published_at",
+   "fieldtype": "Datetime",
+   "label": "Published At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "changelog",
+   "fieldtype": "Text",
+   "label": "Changelog"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Eng Workflow Engine",
+ "name": "Workflow Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
