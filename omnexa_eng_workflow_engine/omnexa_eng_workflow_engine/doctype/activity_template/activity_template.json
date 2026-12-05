@@ -1,0 +1,240 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-05 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "template_code",
+  "title",
+  "column_break_main",
+  "version",
+  "status",
+  "classification_section",
+  "sector",
+  "activity",
+  "scope",
+  "column_break_scope",
+  "company",
+  "inherits_from",
+  "required_section",
+  "required_doctypes",
+  "workflow_template",
+  "accounting_section",
+  "account_mappings",
+  "inventory_settings",
+  "project_settings",
+  "governance_section",
+  "approval_rules",
+  "roles",
+  "kpis",
+  "reports",
+  "integrations",
+  "localization_settings",
+  "published_section",
+  "published_at",
+  "changelog"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_code",
+   "fieldtype": "Data",
+   "label": "Template Code",
+   "reqd": 1,
+   "description": "Stable grouping key — all versions share this code (unique per version)."
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "default": "1",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPublished\nRetired",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "classification_section",
+   "fieldtype": "Section Break",
+   "label": "Classification"
+  },
+  {
+   "fieldname": "sector",
+   "fieldtype": "Data",
+   "label": "Sector",
+   "description": "e.g. trading, construction, healthcare, education, finance."
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity"
+  },
+  {
+   "fieldname": "scope",
+   "fieldtype": "Select",
+   "label": "Scope",
+   "options": "\nGlobal\nCompany",
+   "default": "Global",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_scope",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "inherits_from",
+   "fieldtype": "Link",
+   "label": "Inherits From",
+   "options": "Activity Template",
+   "description": "Parent template — must be Published. Local JSON domains deep-merge over the parent; local keys never get overwritten by later global changes."
+  },
+  {
+   "fieldname": "required_section",
+   "fieldtype": "Section Break",
+   "label": "Required Setup"
+  },
+  {
+   "fieldname": "required_doctypes",
+   "fieldtype": "Small Text",
+   "label": "Required DocTypes",
+   "description": "One DocType name per line — validated to exist on publish."
+  },
+  {
+   "fieldname": "workflow_template",
+   "fieldtype": "Link",
+   "label": "Workflow Template",
+   "options": "Workflow Template",
+   "description": "Optional Workflow Template (T7.2) this activity template binds."
+  },
+  {
+   "fieldname": "accounting_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting Defaults"
+  },
+  {
+   "fieldname": "account_mappings",
+   "fieldtype": "JSON",
+   "label": "Account Mappings",
+   "description": "{\"category\": \"GL Account name or mapping key\"} — consumed by the Default Account Mapping engine."
+  },
+  {
+   "fieldname": "inventory_settings",
+   "fieldtype": "JSON",
+   "label": "Inventory Settings",
+   "description": "e.g. {\"track_batches\": true, \"negative_stock\": false, \"default_warehouse\": \"...\"}"
+  },
+  {
+   "fieldname": "project_settings",
+   "fieldtype": "JSON",
+   "label": "Project Settings",
+   "description": "e.g. {\"default_project_template\": \"...\", \"require_project_on_je\": true}"
+  },
+  {
+   "fieldname": "governance_section",
+   "fieldtype": "Section Break",
+   "label": "Governance & Content"
+  },
+  {
+   "fieldname": "approval_rules",
+   "fieldtype": "JSON",
+   "label": "Approval Rules",
+   "description": "{\"rules\":[{\"doctype\":\"...\",\"threshold_field\":\"...\",\"approver_role\":\"...\"}]}"
+  },
+  {
+   "fieldname": "roles",
+   "fieldtype": "Small Text",
+   "label": "Roles",
+   "description": "One Role name per line — activity-specific role set."
+  },
+  {
+   "fieldname": "kpis",
+   "fieldtype": "JSON",
+   "label": "KPIs",
+   "description": "{\"items\":[{\"name\":\"...\",\"formula\":\"...\",\"target\":0}]}"
+  },
+  {
+   "fieldname": "reports",
+   "fieldtype": "JSON",
+   "label": "Reports",
+   "description": "{\"items\":[\"Report Name\", ...]}"
+  },
+  {
+   "fieldname": "integrations",
+   "fieldtype": "JSON",
+   "label": "Integrations",
+   "description": "{\"e_invoice\": true, \"payment_gateway\": \"...\", \"custom\": {...}}"
+  },
+  {
+   "fieldname": "localization_settings",
+   "fieldtype": "JSON",
+   "label": "Localization & Tax",
+   "description": "{\"tax_authority\": \"...\", \"default_tax_template\": \"...\", \"fiscal_year\": \"...\"}"
+  },
+  {
+   "fieldname": "published_section",
+   "fieldtype": "Section Break",
+   "label": "Published"
+  },
+  {
+   "fieldname": "published_at",
+   "fieldtype": "Datetime",
+   "label": "Published At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "changelog",
+   "fieldtype": "Text",
+   "label": "Changelog"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Eng Workflow Engine",
+ "name": "Activity Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
