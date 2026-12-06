@@ -1,0 +1,21 @@
+{
+ "action": "Go to Page",
+ "action_label": "Open",
+ "creation": "2026-12-05 23:16:30.684073",
+ "description": "Jump to the **Workflow Designer** page.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-06 15:30:28.607567",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-workflow_engine-04-page-workflow_designer",
+ "owner": "Administrator",
+ "path": "workflow-designer",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Open Workflow Designer",
+ "validate_action": 1
+}
