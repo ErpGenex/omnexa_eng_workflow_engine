@@ -1,7 +1,13 @@
+Account Mappings,Account Mappings
 Accounting,المحاسبة
+Accounting Defaults,المحاسبة الافتراضيات
 Accounts Payable,الذمم الدائنة
 Accounts Receivable,الذمم المدينة
 Actions,إجراءات
+Activity,النشاط
+Activity Template,النشاط قالب
+Activity Template retired.,النشاط قالب متقاعد.
+Activity Template v{0} published.,النشاط قالب v{0} منشور.
 Administrator,المسؤول
 Agriculture,الزراعة
 AI & Intelligence,الذكاء الاصطناعي والتحليلات
@@ -10,6 +16,8 @@ All activities,كل الأنشطة
 All branches,كل الفروع
 ALM,إدارة الأصول والخصوم
 API,واجهة API
+Applies To,Applies To
+Approval Rules,موافقة قواعد
 APPROVED,معتمد
 Asset Insurance,تأمين الأصول
 Assigned To,مُسند إلى
@@ -28,10 +36,13 @@ CAM & recoveries,المصاريف المشتركة والاستردادات
 CAM Budget,ميزانية المصاريف المشتركة
 Campaign ROI,عائد الحملة
 Cancel,إلغاء
+Cannot publish a template without a graph.,لا يمكن نشر قالب بدون رسم بياني.
 Car Rental,تأجير السيارات
 Card Break,قسم
+Changelog,سجل التغييرات
 Chart,مخطط
 Chart of Accounts,دليل الحسابات
+Classification,تصنيف
 Closed,مغلق
 Commission Accrual,استحقاق العمولات
 Commission Schedule,جدول العمولات
@@ -50,6 +61,8 @@ Core ERP,ERP الأساسي
 Cost Center,مركز التكلفة
 Country,الدولة
 Create,إنشاء
+Create or review your first **Activity Template** record from this workspace.,أنشئ أو راجع أول سجل **النشاط قالب** من مساحة العمل هذه.
+Create or review your first **Workflow Template** record from this workspace.,أنشئ أو راجع أول سجل **سير عمل قالب** من مساحة العمل هذه.
 Credit Engine,محرك الائتمان
 Credit Risk,مخاطر الائتمان
 CRM,إدارة العملاء
@@ -65,9 +78,16 @@ Development Budget,ميزانية التطوير
 Development Project,مشروع تطوير
 Development Project Register,سجل مشاريع التطوير
 Development project register,سجل مشاريع التطوير
+DocType,Doc النوع
+Document Type,نوع مستند
+Document Type {0} does not exist.,مستند النوع {0} غير موجود
 Documents & Integration,المستندات والتكامل
 DRAFT,مسودة
+Draft,مسودة
 E-Invoice,الفاتورة الإلكترونية
+"e.g. trading, construction, healthcare, education, finance.","e.g. التجارة, تفسير, الرعاية الصحية, education, مالية."
+"e.g. {""default_project_template"": ""..."", ""require_project_on_je"": true}","e . g . { "" افتراضي مشروع قالب "" : "" . . . "" , "" require مشروع في je "" : صحيح }"
+"e.g. {""track_batches"": true, ""negative_stock"": false, ""default_warehouse"": ""...""}","e . g . { "" تتبع الدفعات "" : صحيح , "" سلبي سهم "" : خطأ , "" افتراضي مستودع "" : "" . . . "" }"
 Edit,تعديل
 Education,التعليم
 Engineering Consulting,الاستشارات الهندسية
@@ -94,10 +114,16 @@ Fixed Assets,الأصول الثابتة
 Form,نموذج
 Further,المزيد
 General Ledger,دفتر الأستاذ العام
+Get started with Activity Template,ابدأ بـ النشاط قالب
+Get started with Workflow Template,ابدأ بـ سير عمل قالب
 GL Account,حساب GL
+Global,عالمي
 Global Defaults,الإعدادات العامة
 Governance,الحوكمة
+Governance & Content,الحوكمة و محتوى
 Governance Overview,نظرة عامة على الحوكمة
+Graph,رسم
+Graph JSON,رسم JSON
 Guest,زائر
 Handover & defects (snagging),التسليم والعيوب
 Handover Package,حزمة التسليم
@@ -106,17 +132,28 @@ Help,مساعدة
 Home,الرئيسية
 HR,الموارد البشرية
 IFRS 16 Liability,التزام الإيجار IFRS 16
+Immutable,Immutable
 In Progress,قيد التنفيذ
 Industry Solutions,حلول القطاعات
+Inheritance,Inheritance
+Inheritance cycle detected.,Inheritance cycle detected.
+Inherits From,Inherits From
 Insights,رؤى وتحليلات
+Integrations,Integrations
+Invalid graph JSON: {0},رسم JSON: {0} غير صالح
 Inventory & development context,المخزون وسياق التطوير
 Inventory KPI Dashboard,لوحة مؤشرات المخزون
 Inventory KPIs,مؤشرات المخزون
 Inventory Low Stock Items,أصناف منخفضة المخزون
 Inventory Reorder Needed,أصناف تحتاج إعادة طلب
+Inventory Settings,إعدادات مخزون
 Inventory Stock Items,أصناف المخزون
 Item,الصنف
 Journal Entry,قيد يومية
+JSON,JSON
+Jump to the **Executive Dashboard** page.,انتقل إلى صفحة **لوحة المدير التنفيذية**.
+Jump to the **Workflow Designer** page.,انتقل إلى صفحة **سير عمل مصمم**.
+KPIs,مؤشرات الأداء
 Land & project charter,الأرض وميثاق المشروع
 Land Parcel,قطعة أرض
 Language,اللغة
@@ -126,23 +163,9 @@ Lead acquisition & qualification,اكتساب العملاء وتأهيلهم
 Leasing & occupancy (IFRS 16 / IPSAS rent),التأجير والإشغال (IFRS 16 / IPSAS)
 Leasing Finance,التمويل التأجيري
 Leasing Mandate,تفويض تأجير
-Legal,القانون
-Legal Appointment,موعد قانوني
-Legal Branch,فرع قانوني
-Legal Case,قضية قانونية
-Legal Client,عميل قانوني
-Legal Conflict Check,فحص تعارض المصالح
-Legal Consultation,استشارة قانونية
-Legal Department,الإدارة القانونية
-Legal Document,مستند قانوني
-Legal Hearing,جلسة محكمة
-Legal Jurisdiction,الاختصاص القضائي
-Legal Matter,ملف قانوني
-Legal Office,المكتب القانوني
-Legal Power of Attorney,توكيل قانوني
-Legal Settings,إعدادات القانون
-Legal Task,مهمة قانونية
+Linked Workflow Template {0} is not Published.,مرتبط سير عمل قالب {0} هو ليس منشور.
 List,قائمة
+Localization & Tax,تعريب و ضريبة
 Login,تسجيل الدخول
 Logout,تسجيل الخروج
 Maintenance — service requests,الصيانة — طلبات الخدمة
@@ -152,6 +175,7 @@ Menu,القائمة
 Mortgage Finance,التمويل العقاري
 My work,عملي
 New,جديد
+Node Graph (JSON),عقدة رسم (JSON)
 None,لا شيء
 Notifications,الإشعارات
 Number Card,بطاقة رقمية
@@ -162,14 +186,28 @@ Omnexa Purchase Settings,إعدادات مشتريات Omnexa
 Omnexa Sales Settings,إعدادات مبيعات Omnexa
 Omnexa Settings,إعدادات Omnexa
 Omnexa Stock Settings,إعدادات مخزون Omnexa
+"On publish, deactivate any other active Frappe Workflow for the same DocType.","في نشر, إلغاء التفعيل أي أخرى نشط Frappe سير عمل لـ نفس Doc النوع."
+One DocType name per line — validated to exist on publish.,واحد Doc النوع اسم لكل خط — صالح إلى exist on publish.
+One Role name per line — activity-specific role set.,واحد الدور اسم لكل خط — نشاط specific دور مجموعة.
+Only Draft templates can be edited; create a new version instead.,فقط مسودة قوالب يمكن يكون عُدّل; إنشاء a جديد إصدار بدلاً.
+Only Published/Retired templates need a new version.,فقط منشور/متقاعد القوالب يحتاج جديد إصدار.
 Open,مفتوح
+Open Executive Dashboard,لوحة فتح تنفيذي
 Open report Compliance Exceptions Dashboard,فتح تقرير لوحة استثناءات الامتثال
+Open Workflow Designer,فتح سير عمل مصمم
 Operating Scenarios,سيناريوهات التشغيل
 Operational Risk,المخاطر التشغيلية
+Optional Workflow Template (T7.2) this activity template binds.,اختياري سير عمل قالب (T7.2) هذا نشاط قالب binds.
 Other,أخرى
 Overdue,متأخر
+Override Status,Override Status
 Owner reporting & trust accounting,تقارير الملاك والحسابات الائتمانية
 Owner Statement,كشف حساب المالك
+Parent template targets {0} but this template targets {1}.,أب قالب الأهداف {0} لكن هذا قالب الأهداف {1}.
+Parent template {0} does not exist.,أب قالب {0} غير موجود
+Parent template {0} must be Published before it can be inherited.,يجب أن أب قالب {0} يكون منشور قبل هو يمكن يكون inherited.
+Parent template — must be Published and target the same DocType. Effective graph = parent graph merged with local overrides.,يجب أن أب قالب — يكون منشور و هدف نفس Doc النوع. Effective رسم بياني = أب رسم بياني merged مع local overrides.
+Parent template — must be Published. Local JSON domains deep-merge over the parent; local keys never get overwritten by later global changes.,أب قالب — يجب يكون منشور. محلي JSON domains deep دمج فوق أب; محلي المفاتيح never احصل overwritten بواسطة later عالمي changes.
 Payment Entry,سند قبض/صرف
 Payment Plan Item,بند خطة السداد
 PENDING,قيد الانتظار
@@ -191,15 +229,23 @@ PMC Rent Billing Register,سجل فوترة الإيجار
 PMC Rent Roll,سجل الإيجارات
 PMC Rental Contract Register,سجل عقود الإيجار
 Portfolio & asset registry,المحفظة وسجل الأصول
+Position in the inheritance chain: Global → Activity → Company → Branch → Project.,منصب في inheritance سلسلة: عالمي → النشاط → الشركة → الفرع → مشروع.
 Profile,الملف الشخصي
 Profit and Loss,الأرباح والخسائر
+Project,مشروع
 Project EV,القيمة المكتسبة للمشروع
+Project Settings,إعدادات مشروع
 Projects & Services,المشاريع والخدمات
 Projects PM,إدارة المشاريع
 Property,عقار
 Property Management,إدارة العقارات
 Property Sales Booking Register,سجل حجوزات البيع
 Property Sales Lead,عميل مبيعات عقارية
+Published,منشور
+Published At,منشور في
+Published Frappe Workflow: {0},منشور Frappe سير عمل: {0}
+Published template is immutable — create a new version instead of editing {0}.,منشور قالب هو immutable — إنشاء جديد إصدار بدلاً من editing {0}.
+Published Workflow,منشور سير عمل
 Purchase Invoice,فاتورة شراء
 Purchase Register,سجل المشتريات
 RE BOQ,جدول كميات التطوير
@@ -212,6 +258,7 @@ RE Subcontract Commitment,التزام مقاول باطن
 RE Unit Inventory,مخزون وحدات التطوير
 RE unit inventory (sales),مخزون وحدات البيع
 RE Unit Inventory Overview,نظرة عامة على مخزون الوحدات
+Read-only,قراءة فقط
 Real Estate,العقارات
 Refresh,تحديث
 REJECTED,مرفوض
@@ -222,12 +269,21 @@ Rent Billing Run,تشغيل فوترة الإيجار
 Rent Roll,سجل الإيجارات
 Rental Contract,عقد إيجار
 Rental contract register,سجل عقود الإيجار
+Replace Existing Active Workflow,Replace Existing Active Workflow
 Report,تقرير
+Reports,تقارير
+Required DocType {0} does not exist.,مطلوب Doc النوع {0} غير موجود
+Required DocTypes,مطلوب Doc الأنواع
+Required Setup,مطلوب الإعداد
 Reservation register,سجل الحجوزات
 Reservations & unit holds,الحجوزات وحجز الوحدات
 Restaurant,المطاعم
+Retired,متقاعد
+Retired templates cannot be published.,متقاعد القوالب لا يمكن يكون منشور.
 "Return here for shortcuts, charts, and lists for **Audit & Compliance**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **التدقيق والامتثال**.
 "Return here for shortcuts, charts, and lists for **Core ERP**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **ERP الأساسي**.
+"Return here for shortcuts, charts, and lists for **Workflow Engine**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **محرك سير العمل**.
+Roles,أدوار
 Sales Booking,حجز بيع
 Sales booking register,سجل حجوزات البيع
 Sales Commission Accrual,استحقاق عمولات المبيعات
@@ -237,29 +293,45 @@ Sales Lead,عميل محتمل
 Sales Portal,بوابة المبيعات
 Sales Register,سجل المبيعات
 Save,حفظ
+Scope,نطاق
+Scope (Template Inheritance),Scope (Template Inheritance)
+Scope Company requires the Company field.,يتطلب نطاق الشركة الشركة حقل.
+Scope Level,نطاق مستوى
+Scope {0} requires the {1} field to be set.,يتطلب نطاق {0} {1} حقل إلى يكون مجموعة.
 Search or type a command,ابحث أو اكتب أمرًا
 Search or type a command ({0}),ابحث أو اكتب أمرًا ({0})
+Sector,قطاع
 Sell,المبيعات
+Send Email Alert,إرسال البريد الإلكتروني تنبيه
 Services,الخدمات
 Settings,الإعدادات
 Shortcut,اختصار
 SME Microfinance,التمويل متناهي الصغر
 SME Retail Finance,تمويل المنشآت والتجزئة
+Stable grouping key — all versions of a template share this code (unique per version).,Stable grouping مفتاح — الكل الإصدارات من قالب سهم هذا رمز (فريد لكل إصدار).
+Stable grouping key — all versions share this code (unique per version).,Stable grouping key — الكل الإصدارات سهم هذا رمز (فريد لكل إصدار).
+Status,الحالة
 Stock,المخزون
 Subcontract,مقاول باطن
 Submit,إرسال
 Supplier,المورد
+Supporting Attachment,مرفق داعم
 System Manager,مدير النظام
+Target DocType the published Frappe Workflow will drive.,هدف Doc النوع منشور Frappe سير عمل سوف drive.
 Task List,قائمة المهام
+Template Code,رمز قالب
+Template retired; published workflow deactivated.,قالب متقاعد; منشور سير عمل deactivated.
 Tenant (Customer),المستأجر (العميل)
 This Month,هذا الشهر
 This Week,هذا الأسبوع
 Timezone,المنطقة الزمنية
+Title,العنوان
 Today,اليوم
 ToDo,مهمة
 Tourism,السياحة
 Trading,التجارة
 Trading & Manufacturing,التجارة والتصنيع
+Transitions reference undefined states: {0},Transitions reference undefined states: {0}
 Trial Balance,ميزان المراجعة
 Unit,وحدة
 Unit Inventory,مخزون الوحدات
@@ -269,11 +341,29 @@ Unit Reservation,حجز وحدة
 Unit Reservation Register,سجل حجز الوحدات
 Update,تحديث
 Vehicle Finance,تمويل المركبات
+Version,إصدار
+Version {0} already exists for template code {1}.,إصدار {0} موجود بالفعل لـ قالب الرمز {1}.
 Warehouse,المستودع
+Workflow Conflict,Workflow Conflict
+Workflow Designer,سير عمل مصمم
+Workflow Engine,محرك سير العمل
+Workflow Options,سير عمل خيارات
+Workflow State Field,سير عمل الحالة حقل
+Workflow Template,سير عمل قالب
+Workflow Template graph must define at least one state.,يجب أن سير عمل قالب رسم بياني define في أقل واحد حالة.
+Workflow Template graph must define at least one transition.,سير عمل قالب رسم بياني يجب define في أقل واحد transition.
 Workspace,مساحة العمل
 Workspaces,مساحات العمل
 Yesterday,أمس
 You are ready to work in Core ERP.,أنت جاهز للعمل في ERP الأساسي.
+"{""category"": ""GL Account name or mapping key""} — consumed by the Default Account Mapping engine.","{""فئة"": ""الأستاذ العام حساب اسم أو mapping مفتاح""} — consumed بواسطة افتراضي حساب Mapping engine."
+"{""e_invoice"": true, ""payment_gateway"": ""..."", ""custom"": {...}}","{ "" e فاتورة "" : صحيح , "" دفعة بوابة "" : "" . . . "" , "" مخصص "" : { . . . } }"
+"{""items"":[""Report Name"", ...]}","{ "" أصناف "" : [ "" تقرير الاسم "" , . . . ] }"
+"{""items"":[{""name"":""..."",""formula"":""..."",""target"":0}]}","{ "" الأصناف "" : [ { "" اسم "" : "" . . . "" , "" formula "" : "" . . . "" , "" هدف "" : 0 } ] }"
+"{""rules"":[{""doctype"":""..."",""threshold_field"":""..."",""approver_role"":""...""}]}","{ "" قواعد "" : [ { "" نوع المستند "" : "" . . . "" , "" عتبة حقل "" : "" . . . "" , "" معتمد دور "" : "" . . . "" } ] }"
+"{""states"":[{""state"",""doc_status"",""allow_edit"",""is_optional_state"",""avoid_status_override"",""message""}],""transitions"":[{""state"",""action"",""next_state"",""allowed"",""allow_self_approval"",""condition""}], optional ""remove_states"":[...], ""remove_transitions"":[{""state"",""action""}]}","{ "" states "" : [ { "" حالة "" , "" doc حالة "" , "" السماح تعديل "" , "" هو اختياري حالة "" , "" تجنب حالة override "" , "" رسالة "" } ] , "" transitions "" : [ { "" حالة "" , "" إجراء "" , "" التالي حالة "" , "" مسموح "" , "" السماح self موافقة "" , "" حالة "" } ] , اختياري "" إزالة states "" : [ . . . ] , "" إزالة transitions "" : [ { "" حالة "" , "" إجراء "" } ] }"
+"{""tax_authority"": ""..."", ""default_tax_template"": ""..."", ""fiscal_year"": ""...""}","{ "" ضريبة جهة "" : "" . . . "" , "" افتراضي ضريبة قالب "" : "" . . . "" , "" مالي سنة "" : "" . . . "" }"
+{0} must be valid JSON.,يجب أن {0} يكون صالح JSON.
 ✅ Handover,✅ التسليم
 🎯 CRM,🎯 إدارة العملاء
 🏗️ Projects,🏗️ المشاريع
