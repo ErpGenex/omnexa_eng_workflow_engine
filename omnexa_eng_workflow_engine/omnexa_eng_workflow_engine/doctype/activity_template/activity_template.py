@@ -12,6 +12,7 @@ from omnexa_eng_workflow_engine.activity_template_engine import (
 	export_template,
 	import_template as engine_import,
 )
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 JSON_DOMAIN_FIELDS = (
 	"account_mappings",
@@ -26,6 +27,9 @@ JSON_DOMAIN_FIELDS = (
 
 
 class ActivityTemplate(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="ACTIV-", digits=5)
 	def validate(self):
 		self._validate_code_version_unique()
 		self._validate_scope()
