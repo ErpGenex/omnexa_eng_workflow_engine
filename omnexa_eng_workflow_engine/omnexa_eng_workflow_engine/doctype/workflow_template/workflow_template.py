@@ -9,6 +9,7 @@ from frappe.model.document import Document
 from frappe.utils import now_datetime
 
 from omnexa_eng_workflow_engine.workflow_template_engine import (
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 	SCOPE_LINK_FIELDS,
 	effective_graph,
 	inheritance_chain,
@@ -21,6 +22,9 @@ from omnexa_eng_workflow_engine.workflow_template_engine import (
 
 
 class WorkflowTemplate(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="WFT-", digits=5)
 	def validate(self):
 		self._validate_code_version_unique()
 		self._validate_scope_link()
