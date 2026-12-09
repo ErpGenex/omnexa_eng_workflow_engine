@@ -9,7 +9,6 @@ from frappe.model.document import Document
 from frappe.utils import now_datetime
 
 from omnexa_eng_workflow_engine.workflow_template_engine import (
-from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 	SCOPE_LINK_FIELDS,
 	effective_graph,
 	inheritance_chain,
@@ -19,6 +18,7 @@ from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 	retire_template,
 	validate_graph,
 )
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class WorkflowTemplate(Document):
