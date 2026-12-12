@@ -85,7 +85,7 @@ def run_workflow(workflow_name, context=None, trigger_source="Manual",
 	ctx = dict(context or {})
 	ctx.update(input_data or {})
 	ctx.update({"__input__": input_data or {}, "__workflow__": wf.name,
-	            "__execution__": exec_name, "__user__": frappe.session.user})
+	            "__execution__": exec_doc.name, "__user__": frappe.session.user})
 	try:
 		_run_graph(exec_doc.name, nodes, edges, start, ctx)
 	except _WaitForTask as w:
