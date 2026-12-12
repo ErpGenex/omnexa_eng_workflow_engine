@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-12-12 00:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "workflow",
+  "trigger_type",
+  "document_type",
+  "document_event",
+  "schedule",
+  "event_key",
+  "config_json",
+  "webhook_secret",
+  "enabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "workflow",
+   "fieldtype": "Link",
+   "label": "Workflow",
+   "options": "Omnexa Workflow",
+   "reqd": 1
+  },
+  {
+   "fieldname": "trigger_type",
+   "fieldtype": "Select",
+   "label": "Trigger Type",
+   "options": "\nManual\nDocument\nSchedule\nEvent\nWebhook",
+   "reqd": 1
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "label": "Document Type",
+   "options": "DocType",
+   "description": "For Document/Event triggers."
+  },
+  {
+   "fieldname": "document_event",
+   "fieldtype": "Select",
+   "label": "Document Event",
+   "options": "\n\non_update\nafter_insert\non_submit\non_cancel\non_update_after_submit\non_trash"
+  },
+  {
+   "fieldname": "schedule",
+   "fieldtype": "Data",
+   "label": "Schedule",
+   "description": "cron-like or 'hourly'/'daily'/'weekly'/'monthly' for Schedule triggers."
+  },
+  {
+   "fieldname": "event_key",
+   "fieldtype": "Data",
+   "label": "Event Key",
+   "description": "Business event name for Event triggers."
+  },
+  {
+   "fieldname": "config_json",
+   "fieldtype": "Code",
+   "label": "Trigger Config",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "webhook_secret",
+   "fieldtype": "Password",
+   "label": "Webhook Secret"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1"
+  }
+ ],
+ "in_create": 0,
+ "idx": 0,
+ "is_submittable": 0,
+ "links": [],
+ "modified": "2026-12-12 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnexa Eng Workflow Engine",
+ "name": "Omnexa Workflow Trigger",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Omnexa Workflow User",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

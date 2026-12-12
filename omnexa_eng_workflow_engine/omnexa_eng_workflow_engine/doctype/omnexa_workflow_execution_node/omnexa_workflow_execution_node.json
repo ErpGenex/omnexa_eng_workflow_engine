@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-12-12 00:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "execution",
+  "node_id",
+  "node_type",
+  "status",
+  "attempt",
+  "input_json",
+  "output_json",
+  "error",
+  "duration_ms",
+  "started_at",
+  "completed_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "execution",
+   "fieldtype": "Link",
+   "label": "Execution",
+   "options": "Omnexa Workflow Execution",
+   "reqd": 1
+  },
+  {
+   "fieldname": "node_id",
+   "fieldtype": "Data",
+   "label": "Node ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "node_type",
+   "fieldtype": "Data",
+   "label": "Node Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nPending\nRunning\nCompleted\nFailed\nSkipped\nWaiting"
+  },
+  {
+   "fieldname": "attempt",
+   "fieldtype": "Int",
+   "label": "Attempt",
+   "default": "1"
+  },
+  {
+   "fieldname": "input_json",
+   "fieldtype": "Code",
+   "label": "Input",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "output_json",
+   "fieldtype": "Code",
+   "label": "Output",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "error",
+   "fieldtype": "Small Text",
+   "label": "Error"
+  },
+  {
+   "fieldname": "duration_ms",
+   "fieldtype": "Int",
+   "label": "Duration (ms)"
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Started At"
+  },
+  {
+   "fieldname": "completed_at",
+   "fieldtype": "Datetime",
+   "label": "Completed At"
+  }
+ ],
+ "in_create": 0,
+ "idx": 0,
+ "is_submittable": 0,
+ "links": [],
+ "modified": "2026-12-12 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnexa Eng Workflow Engine",
+ "name": "Omnexa Workflow Execution Node",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Omnexa Workflow User",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

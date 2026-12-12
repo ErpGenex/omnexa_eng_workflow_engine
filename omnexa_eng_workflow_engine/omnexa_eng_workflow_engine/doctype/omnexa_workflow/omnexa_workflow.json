@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-12-12 00:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "workflow_code",
+  "title",
+  "version",
+  "status",
+  "mode",
+  "document_type",
+  "cb_aead",
+  "company",
+  "branch",
+  "activity",
+  "project",
+  "module_dependency",
+  "definition_section",
+  "definition_json",
+  "changelog",
+  "published_at",
+  "published_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "workflow_code",
+   "fieldtype": "Data",
+   "label": "Workflow Code",
+   "reqd": 1,
+   "unique": 1,
+   "description": "Stable code shared across versions."
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "reqd": 1,
+   "default": "1"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nDraft\nValidated\nPublished\nRetired",
+   "reqd": 1,
+   "default": "Draft"
+  },
+  {
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Mode",
+   "options": "\nExecutable\nDocumentation",
+   "reqd": 1,
+   "default": "Executable"
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "label": "Document Type",
+   "options": "DocType",
+   "description": "Primary DocType this workflow acts on (optional for pure automation)."
+  },
+  {
+   "fieldname": "cb_aead",
+   "fieldtype": "Column Break",
+   "label": "_"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "module_dependency",
+   "fieldtype": "Data",
+   "label": "Module Dependency",
+   "description": "Optional omnexa app that must be installed; workflow marked unavailable if missing."
+  },
+  {
+   "fieldname": "definition_section",
+   "fieldtype": "Section Break",
+   "label": "Definition"
+  },
+  {
+   "fieldname": "definition_json",
+   "fieldtype": "Code",
+   "label": "Definition JSON",
+   "options": "JSON",
+   "reqd": 1,
+   "description": "{\"nodes\":[{id,type,label,config,x,y}],\"edges\":[{from,to,condition?}]}"
+  },
+  {
+   "fieldname": "changelog",
+   "fieldtype": "Small Text",
+   "label": "Changelog"
+  },
+  {
+   "fieldname": "published_at",
+   "fieldtype": "Datetime",
+   "label": "Published At"
+  },
+  {
+   "fieldname": "published_by",
+   "fieldtype": "Link",
+   "label": "Published By",
+   "options": "User"
+  }
+ ],
+ "in_create": 0,
+ "idx": 0,
+ "is_submittable": 0,
+ "links": [],
+ "modified": "2026-12-12 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnexa Eng Workflow Engine",
+ "name": "Omnexa Workflow",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Omnexa Workflow User",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "search_fields": "workflow_code,title,status"
+}
