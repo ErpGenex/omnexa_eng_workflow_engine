@@ -28,6 +28,14 @@ def get(key):
 	_load_app_nodes()
 	return NODES.get(key)
 
+
+# built-in node types (control flow handled by executor; registered for catalog/validation)
+for _k, _c, _l in [("start","Control","Start"),("end","Control","End"),
+                   ("decision","Control","Decision"),("switch","Control","Switch"),
+                   ("parallel_split","Control","Parallel Split"),("parallel_join","Control","Parallel Join"),
+                   ("loop","Control","Loop"),("wait","Control","Wait"),("stop_node","Control","Terminate")]:
+	NODES[_k]={"key":_k,"category":_c,"label":_l,"icon":None,"config_schema":[],"handler":None,"outputs":["success"]}
+
 _loaded = False
 def _load_app_nodes():
 	global _loaded

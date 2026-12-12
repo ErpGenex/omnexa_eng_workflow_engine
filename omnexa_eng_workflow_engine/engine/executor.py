@@ -20,6 +20,7 @@ import frappe
 from frappe.utils import now_datetime
 
 from omnexa_eng_workflow_engine.engine import registry
+from omnexa_eng_workflow_engine.engine import nodes_builtin  # noqa: F401 — registers builtins
 from omnexa_eng_workflow_engine.engine.conditions import evaluate as eval_condition
 
 MAX_NODES_PER_EXEC = 500
@@ -82,6 +83,7 @@ def run_workflow(workflow_name, context=None, trigger_source="Manual",
 	})
 	exec_doc.insert(ignore_permissions=True)
 	ctx = dict(context or {})
+	ctx.update(input_data or {})
 	ctx.update({"__input__": input_data or {}, "__workflow__": wf.name,
 	            "__execution__": exec_name, "__user__": frappe.session.user})
 	try:
