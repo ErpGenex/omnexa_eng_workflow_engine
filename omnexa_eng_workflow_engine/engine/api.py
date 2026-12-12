@@ -182,3 +182,74 @@ def _run_graph_from(exec_name, nodes, edges, queue, ctx):
 			raise
 	exd=frappe.get_doc("Omnexa Workflow Execution",exec_name)
 	exd.db_set("status","Completed"); exd.db_set("completed_at",now_datetime()); frappe.db.commit()
+
+
+@frappe.whitelist()
+def new_version(workflow: str, changelog: str = ""):
+	"""Clone a workflow into a new Draft version."""
+	if not frappe.has_permission("Omnexa Workflow", "write", workflow):
+		frappe.throw("No permission", frappe.PermissionError)
+	src = frappe.get_doc("Omnexa Workflow", workflow)
+	maxv = frappe.db.get_value("Omnexa Workflow",
+	                          {"workflow_code": src.workflow_code}, "max(version)") or 0
+	doc = frappe.copy_doc(src)
+	doc.name = None
+	doc.version = maxv + 1
+	doc.status = "Draft"
+	doc.published_at = None
+	doc.published_by = None
+	doc.changelog = changelog
+	doc.insert(ignore_permissions=True)
+	frappe.db.commit()
+	return doc.name
+
+
+@frappe.whitelist()
+def publish_version(workflow: str):
+	"""Publish a draft version; retires other published versions of same code."""
+	if not frappe.has_role("System Manager"):
+		frappe.throw("Only System Manager can publish", frappe.PermissionError)
+	doc = frappe.get_doc("Omnexa Workflow", workflow)
+	if doc.status == "Published":
+		return {"status": "already published"}
+	doc.db_set({"status": "Published", "published_at": frappe.utils.now_datetime(),
+	            "published_by": frappe.session.user})
+	# retire siblings
+	for sib in frappe.get_all("Omnexa Workflow",
+	                          filters={"workflow_code": doc.workflow_code, "status": "Published", "name": ["!=", doc.name]},
+	                          pluck="name"):
+		frappe.db.set_value("Omnexa Workflow", sib, "status", "Retired")
+	frappe.db.commit()
+	return {"status": "Published", "version": doc.version}
+
+
+@frappe.whitelist()
+def list_versions(workflow_code: str):
+	return frappe.get_all("Omnexa Workflow",
+	                      filters={"workflow_code": workflow_code},
+	                      fields=["name", "version", "status", "title", "published_at", "published_by", "changelog"],
+	                      order_by="version desc")
+
+
+@frappe.whitelist()
+def execution_monitor(workflow: str | None = None, status: str | None = None, limit: int = 50):
+	filters = {}
+	if workflow: filters["workflow"] = workflow
+	if status: filters["status"] = status
+	return frappe.get_all("Omnexa Workflow Execution", filters=filters,
+	                      fields=["name", "execution_id", "workflow", "workflow_version", "status",
+	                              "trigger_source", "current_node", "initiated_by", "started_at",
+	                              "completed_at", "duration_ms", "error"],
+	                      order_by="creation desc", limit_page_length=limit)
+
+
+@frappe.whitelist()
+def execution_detail(execution: str):
+	ex = frappe.get_doc("Omnexa Workflow Execution", execution)
+	nodes = frappe.get_all("Omnexa Workflow Execution Node", filters={"execution": execution},
+	                      fields=["node_id", "node_type", "status", "attempt", "input_json",
+	                              "output_json", "error", "duration_ms", "started_at", "completed_at"],
+	                      order_by="creation asc")
+	tasks = frappe.get_all("Omnexa Workflow Human Task", filters={"execution": execution},
+	                      fields=["name", "node_id", "task_type", "assignee", "status", "decision", "decided_by", "decided_at"])
+	return {"execution": ex.as_dict(), "nodes": nodes, "tasks": tasks}
