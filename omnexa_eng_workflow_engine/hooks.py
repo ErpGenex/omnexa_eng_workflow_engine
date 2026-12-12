@@ -248,3 +248,33 @@ required_apps = ["omnexa_core", "omnexa_projects_pm"]
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+
+# ---------------------------------------------------------------------------
+# Workflow Engine — trigger dispatch + scheduler
+# ---------------------------------------------------------------------------
+
+def _clear_trigger_cache(doc, method=None):
+	import frappe
+	frappe.cache().delete_value("omnexa_wf_has_triggers")
+
+
+doc_events = {
+	"Omnexa Workflow Trigger": {
+		"on_update": "omnexa_eng_workflow_engine.hooks._clear_trigger_cache",
+		"on_trash": "omnexa_eng_workflow_engine.hooks._clear_trigger_cache",
+		"after_insert": "omnexa_eng_workflow_engine.hooks._clear_trigger_cache",
+	},
+	"*": {
+		"after_insert": "omnexa_eng_workflow_engine.engine.triggers.dispatch",
+		"on_update": "omnexa_eng_workflow_engine.engine.triggers.dispatch",
+		"on_submit": "omnexa_eng_workflow_engine.engine.triggers.dispatch",
+		"on_cancel": "omnexa_eng_workflow_engine.engine.triggers.dispatch",
+		"on_update_after_submit": "omnexa_eng_workflow_engine.engine.triggers.dispatch",
+		"on_trash": "omnexa_eng_workflow_engine.engine.triggers.dispatch",
+	},
+}
+
+scheduler_events = {
+	"hourly": ["omnexa_eng_workflow_engine.engine.triggers.run_scheduled"],
+}

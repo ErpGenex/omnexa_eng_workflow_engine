@@ -110,7 +110,8 @@
   {
    "fieldname": "idempotency_key",
    "fieldtype": "Data",
-   "label": "Idempotency Key"
+   "label": "Idempotency Key",
+   "unique": 1
   },
   {
    "fieldname": "error",
